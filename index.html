@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد أشرف | إنشاء الفيديوهات بالذكاء الاصطناعي</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #334155;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            margin-top: 120px;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .generator-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: white;
+            padding: 15px;
+            font-size: 1rem;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .output-area {
+            margin-top: 30px;
+            height: 300px;
+            background-color: #0f172a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #334155;
+            color: #475569;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>استوديو محمد أشرف</h1>
+    </header>
+
+    <div class="container">
+        <p class="hero-text">حول أفكارك إلى فيديوهات مذهلة باستخدام أحدث نماذج الذكاء الاصطناعي.</p>
+
+        <div class="generator-card">
+            <textarea id="promptInput" placeholder="صف الفيديو الذي تريد إنشاءه هنا... (مثال: طائرة ورقية تحلق فوق مدينة مستقبلية عند الغروب)"></textarea>
+            <br>
+            <button onclick="generateVideo()">إنشاء الفيديو ✨</button>
+            
+            <div class="output-area" id="outputArea">
+                ستظهر معاينة الفيديو هنا...
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة لمحمد أشرف
+    </footer>
+
+    <script>
+        function generateVideo() {
+            const prompt = document.getElementById('promptInput').value;
+            const output = document.getElementById('outputArea');
+
+            if (!prompt) {
+                alert('الرجاء إدخال وصف للفيديو أولاً!');
+                return;
+            }
+
+            // محاكاة عملية التحميل
+            output.innerHTML = '<span style="color: #cbd5e1;">جاري المعالجة... ⏳</span>';
+            
+            setTimeout(() => {
+                // هنا يجب وضع كود الاتصال بالـ API الحقيقي
+                output.innerHTML = `
+                    <div style="text-align: center;">
+                        <p style="color: #4ade80;">تم استلام طلبك: "${prompt}"</p>
+                        <p style="font-size: 0.8rem; color: #94a3b8;">(لإكمال العمل، يحتاج هذا الموقع إلى ربط بخدمة API مدفوعة)</p>
+                    </div>
+                `;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
